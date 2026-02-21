@@ -1,0 +1,212 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Document</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-evenly;
+        align-items: center;
+        min-height: 10vh;
+        background: white;
+      }
+
+      nav a {
+        text-decoration: none;
+        font-weight: bold;
+        color: #625e57;
+      }
+
+      nav a:hover {
+        color: red;
+      }
+
+      .intro {
+        height: 90vh;
+        background-image: url(4.jpg);
+        background-size: cover;
+        background-position: center;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        color: white;
+      }
+
+      .intro h3 {
+        margin: 20px;
+      }
+
+      .intro button {
+        padding: 15px 25px;
+        border: none;
+        border-radius: 8px;
+        background: linear-gradient(to right, transparent, blue);
+        color: white;
+        font-weight: bold;
+      }
+
+      .intro button:hover {
+        background: linear-gradient(to left, transparent, blue);
+      }
+
+      .locations {
+        padding: 50px;
+        text-align: center;
+      }
+
+      .locations h2 {
+        margin-bottom: 10px;
+      }
+
+      .locations-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+
+        margin-top: 30px;
+      }
+
+      .map {
+        flex: 1 1 300px;
+        text-align: center;
+      }
+
+      .map img {
+        width: 300px;
+      }
+
+      .locations-list {
+        flex: 1 1 400px;
+      }
+
+      .location-row {
+        display: flex;
+      }
+
+      .location {
+        flex: 1;
+        margin: 10px;
+        padding: 15px;
+        background: #eee;
+      }
+
+      footer {
+        background: #1f2430;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        padding: 40px;
+      }
+
+      .footer-left {
+        flex: 1 1 300px;
+      }
+
+      .footer-right {
+        flex: 1 1 300px;
+      }
+
+      .social {
+        display: flex;
+      }
+
+      .social div {
+        width: 40px;
+        height: 40px;
+        background: white;
+        color: black;
+        margin: 5px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 50%;
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Contact</a>
+      <a href="#">About</a>
+      <a href="#">Gallery</a>
+    </nav>
+
+    <section class="intro">
+      <h3>PTP Tanta Branch</h3>
+
+      <button>Register</button>
+    </section>
+
+    <section class="locations">
+      <h2>ITI Locations</h2>
+
+      <p>ITI Main locations all over the country</p>
+
+      <div class="locations-container">
+        <div class="map">
+          <img src="map.png" />
+        </div>
+
+        <div class="locations-list">
+          <div class="location-row">
+            <div class="location">ITI - Smart Village</div>
+            <div class="location">ITI - Alexandria</div>
+          </div>
+
+          <div class="location-row">
+            <div class="location">ITI - Assuit</div>
+            <div class="location">ITI - Aswan</div>
+          </div>
+
+          <div class="location-row">
+            <div class="location">ITI - Ismailia</div>
+            <div class="location">ITI - Mansoura</div>
+          </div>
+
+          <div class="location-row">
+            <div class="location">ITI - Menofia</div>
+            <div class="location">ITI - Minya</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-left">
+        <h3>CONTACT US</h3>
+
+        <p>28 km by Cairo / Alexandria Desert Road</p>
+
+        <p>(+202) 353-55656</p>
+
+        <p>info@iti.gov.eg</p>
+      </div>
+
+      <div class="footer-right">
+        <h3>FOLLOW US</h3>
+
+        <div class="social">
+          <div>F</div>
+          <div>T</div>
+          <div>Y</div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

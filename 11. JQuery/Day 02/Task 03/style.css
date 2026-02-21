@@ -1,0 +1,72 @@
+.wrapper {
+    width: 500px;
+    margin: 30px auto;
+    padding: 15px;
+    border: 1px solid #ccc;
+    background-color: #f9f9f9;
+}
+
+.wrapper>* {
+    margin-bottom: 10px;
+}
+
+input[type="radio"] {
+    margin-left: 10px;
+    margin-right: 3px;
+}
+
+label {
+    margin-right: 10px;
+}
+
+input[type="text"] {
+    padding: 6px;
+    width: 70%;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+input[type="text"]:focus {
+    border-color: #5b8dbd;
+}
+
+button {
+    padding: 6px 15px;
+    border: none;
+    background-color: #5b8dbd;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #4a7aa5;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th {
+    background-color: #5b8dbd;
+    color: white;
+}
+
+th,
+td {
+    border: 1px solid #ccc;
+    padding: 8px;
+}
+
+.red {
+    background-color: lightcoral;
+}
+
+.green {
+    background-color: lightgreen;
+}
+
+.blue {
+    background-color: rgb(59, 171, 209);
+}

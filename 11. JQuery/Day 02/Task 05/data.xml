@@ -1,0 +1,14 @@
+<bookstore>
+    <book>
+        <title>Introduction to Programming</title>
+        <publisher>ITI</publisher>
+        <isbn>12345</isbn>
+        <price>100</price>
+    </book>
+    <book>
+        <title>Introduction to Database</title>
+        <publisher>MCIT</publisher>
+        <isbn>67890</isbn>
+        <price>200</price>
+    </book>
+</bookstore>

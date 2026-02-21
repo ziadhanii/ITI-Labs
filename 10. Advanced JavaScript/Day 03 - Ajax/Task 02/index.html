@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      div {
+        max-width: 900px;
+        margin: 40px auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 10px;
+        text-align: center;
+      }
+
+      th {
+        background: #f0f0f0;
+      }
+
+      .high {
+        background-color: #ffcccc;
+      }
+
+      .low {
+        background-color: #ccffcc;
+      }
+
+      .equal {
+        background-color: #fff3b0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div>
+      <h2>Books Table</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Publisher</th>
+            <th>ISBN</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <script>
+      var xhr = new XMLHttpRequest();
+      xhr.open("GET", "server.xml", true);
+      xhr.send();
+
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState == 4 && xhr.status == 200) {
+          var books = xhr.responseXML;
+          var tbody = document.querySelector("tbody");
+
+          var bookList = books.getElementsByTagName("book");
+
+          for (var i = 0; i < bookList.length; i++) {
+            var book = bookList[i];
+
+            var title = book.getElementsByTagName("title")[0].textContent;
+            var publisher =
+              book.getElementsByTagName("publisher")[0].textContent;
+            var isbn = book.getElementsByTagName("isbn")[0].textContent;
+            var price = parseFloat(
+              book.getElementsByTagName("price")[0].textContent,
+            );
+
+            var tr = document.createElement("tr");
+
+            if (price > 100) tr.className = "high";
+            else if (price < 100) tr.className = "low";
+            else tr.className = "equal";
+
+            tr.innerHTML =
+              "<td>" +
+              title +
+              "</td>" +
+              "<td>" +
+              publisher +
+              "</td>" +
+              "<td>" +
+              isbn +
+              "</td>" +
+              "<td>" +
+              price +
+              "</td>";
+
+            tbody.appendChild(tr);
+          }
+        }
+      };
+    </script>
+  </body>
+</html>

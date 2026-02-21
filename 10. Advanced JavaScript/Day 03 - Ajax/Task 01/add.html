@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+
+  <body>
+    <h2>Add Person</h2>
+
+    <form id="form">
+      Name <input id="Name" required /><br /><br />
+      City <input id="City" required /><br /><br />
+      Salary <input type="number" id="Salary" required /><br /><br />
+      Image URL <input id="PersonalImage" required /><br /><br />
+
+      <button type="submit">Add</button>
+    </form>
+
+    <script>
+      var form = document.getElementById("form");
+
+      var Name = document.getElementById("Name");
+      var City = document.getElementById("City");
+      var Salary = document.getElementById("Salary");
+      var PersonalImage = document.getElementById("PersonalImage");
+
+      function showError(msg) {
+        alert(msg);
+      }
+
+      form.onsubmit = function (e) {
+        e.preventDefault();
+
+        if (Name.value.trim() === "") return showError("Name is required");
+        if (City.value.trim() === "") return showError("City is required");
+        if (Salary.value === "") return showError("Salary is required");
+        if (PersonalImage.value.trim() === "")
+          return showError("Image URL is required");
+
+        var persons = JSON.parse(localStorage.getItem("persons")) || [];
+
+        var newId = persons.length ? persons[persons.length - 1].Id + 1 : 1;
+
+        persons.push({
+          Id: newId,
+          Name: Name.value,
+          City: City.value,
+          Salary: Number(Salary.value),
+          PersonalImage: PersonalImage.value,
+        });
+
+        localStorage.setItem("persons", JSON.stringify(persons));
+
+        location.href = "index.html";
+      };
+    </script>
+  </body>
+</html>

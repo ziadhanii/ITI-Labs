@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="../jquery-4.0.0.js"></script>
+  </head>
+  <body>
+    <div id="redCircle" class="circle"><span>1</span></div>
+    <div id="greenCircle" class="circle"><span>2</span></div>
+    <div id="blueCircle" class="circle"><span>3</span></div>
+
+    <script>
+      $(".circle").click(function () {
+        $(this).clone().appendTo("body");
+      });
+    </script>
+  </body>
+</html>

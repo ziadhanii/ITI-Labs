@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .wrapper {
+        width: 400px;
+        height: 400px;
+        border: 1px solid black;
+        position: relative;
+      }
+      .animate {
+        width: 50px;
+        height: 50px;
+        background: blue;
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+      button {
+        margin-right: 10px;
+        padding: 5px 10px;
+        font-size: 16px;
+      }
+    </style>
+    <script src="../jquery-4.0.0.js"></script>
+  </head>
+  <body>
+    <button>Move left</button>
+    <button>Move right</button>
+    <button>Move Around</button>
+    <div class="wrapper">
+      <div class="animate"></div>
+    </div>
+    <script>
+      // $("button:first").click(function () {
+      //   $(".animate").animate({ left: "0px" }, 500);
+      // });
+
+      // $("button:eq(1)").click(function () {
+      //   $(".animate").animate({ left: "350px" }, 500);
+      // });
+
+      // $("button:last").click(function () {
+      //   $(".animate")
+      //     .animate({ left: "350px", top: "0px" }, 500)
+      //     .animate({ left: "350px", top: "350px" }, 500)
+      //     .animate({ left: "0px", top: "350px" }, 500)
+      //     .animate({ left: "0px", top: "0px" }, 500);
+      // });
+
+      let box = $(".animate");
+      let step = 80;
+      let max = 350;
+
+      $("button:first").click(function () {
+        let current = parseInt(box.css("left"));
+        let next = Math.max(0, current - step);
+
+        box.animate({ left: next + "px" }, 500);
+      });
+
+      $("button:eq(1)").click(function () {
+        let current = parseInt(box.css("left"));
+        let next = Math.min(max, current + step);
+
+        box.animate({ left: next + "px" }, 500);
+      });
+
+      $("button:last").click(function () {
+        box
+          .animate({ left: max, top: 0 }, 500)
+          .animate({ left: max, top: max }, 500)
+          .animate({ left: 0, top: max }, 500)
+          .animate({ left: 0, top: 0 }, 500);
+      });
+    </script>
+  </body>
+</html>

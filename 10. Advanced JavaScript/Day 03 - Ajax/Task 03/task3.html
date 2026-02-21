@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .container {
+        max-width: 900px;
+        margin: auto;
+        text-align: center;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+      }
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 8px;
+      }
+      th {
+        background: #f0f0f0;
+      }
+      img {
+        display: block;
+        margin: auto;
+      }
+      button {
+        margin: 0 5px;
+        padding: 8px 16px;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <table id="table">
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Title</th>
+            <th>Price</th>
+            <th>Category</th>
+            <th>Rate</th>
+            <th>Image</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div>
+        <button id="prevBtn">Previous</button>
+        <span id="pageInfo"></span>
+        <button id="nextBtn">Next</button>
+      </div>
+    </div>
+
+    <script>
+      window.addEventListener("load", function () {
+        var tbody = document.querySelector("tbody");
+
+        var products = [];
+        var currentPage = 1;
+        var rowsPerPage = 5;
+
+        var pageInfo = document.getElementById("pageInfo");
+        var nextBtn = document.getElementById("nextBtn");
+        var prevBtn = document.getElementById("prevBtn");
+
+        var xhr = new XMLHttpRequest();
+
+        xhr.open("GET", "https://fakestoreapi.com/products", true);
+
+        xhr.onload = function () {
+          if (xhr.status === 200) {
+            products = JSON.parse(xhr.responseText);
+
+            currentPage = 1;
+            displayPage(currentPage);
+          }
+        };
+
+        xhr.send();
+
+        function createCell(value) {
+          var td = document.createElement("td");
+          td.innerText = value;
+          return td;
+        }
+
+        function displayPage(page) {
+          tbody.innerHTML = "";
+
+          var start = (page - 1) * rowsPerPage;
+          var end = start + rowsPerPage;
+
+          var items = products.slice(start, end);
+
+          items.forEach(function (product) {
+            var tr = document.createElement("tr");
+
+            tr.appendChild(createCell(product.id));
+            tr.appendChild(createCell(product.title));
+            tr.appendChild(createCell("$" + product.price));
+            tr.appendChild(createCell(product.category));
+            tr.appendChild(createCell(product.rating.rate));
+
+            var imgTd = document.createElement("td");
+            var img = document.createElement("img");
+            img.src = product.image;
+            img.width = 40;
+            imgTd.appendChild(img);
+
+            tr.appendChild(imgTd);
+
+            tbody.appendChild(tr);
+          });
+
+          var totalPages = Math.ceil(products.length / rowsPerPage);
+
+          pageInfo.innerText = "Page " + page + " of " + totalPages;
+
+          prevBtn.disabled = page === 1;
+          nextBtn.disabled = page === totalPages;
+        }
+
+        nextBtn.addEventListener("click", function () {
+          currentPage++;
+          displayPage(currentPage);
+        });
+
+        prevBtn.addEventListener("click", function () {
+          currentPage--;
+          displayPage(currentPage);
+        });
+      });
+    </script>
+  </body>
+</html>

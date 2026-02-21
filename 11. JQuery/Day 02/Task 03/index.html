@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="../jquery-4.0.0.js"></script>
+    <script src="script.js"></script>
+  </head>
+  <body>
+    <div class="wrapper">
+      <span>news Type:</span>
+      <input type="radio" name="newsType" id="sports" value="sports" />
+      <label for="sports">Sports</label>
+
+      <input type="radio" name="newsType" id="social" value="social" />
+      <label for="social">Social</label>
+
+      <input type="radio" name="newsType" id="politic" value="politic" />
+      <label for="politic">Politic</label>
+
+      <br />
+
+      <input type="text" placeholder="add news" id="newsInput" />
+      <button id="addButton">Add</button>
+
+      <br />
+      <label for="searchInput">Search</label>
+      <input type="text" name="search" id="searchInput" />
+
+      <table>
+        <thead>
+          <tr>
+            <th>Serial</th>
+            <th>data</th>
+            <th>Topic</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </body>
+</html>

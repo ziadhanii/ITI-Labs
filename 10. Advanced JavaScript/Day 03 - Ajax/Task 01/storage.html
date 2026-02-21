@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h2>Saved Persons</h2>
+
+    <table border="1"></table>
+
+    <script>
+      var data = JSON.parse(localStorage.getItem("persons")) || [];
+      var table = document.querySelector("table");
+
+      var header =
+        "<tr><th>Id</th><th>Name</th><th>City</th><th>Salary</th><th>Image</th></tr>";
+      table.innerHTML = header;
+
+      for (var p of data) {
+        var row =
+          "<tr>" +
+          "<td>" +
+          p.Id +
+          "</td>" +
+          "<td>" +
+          p.Name +
+          "</td>" +
+          "<td>" +
+          p.City +
+          "</td>" +
+          "<td>" +
+          p.Salary +
+          "</td>" +
+          "<td><img src='" +
+          p.PersonalImage +
+          "' width='40'></td>" +
+          "</tr>";
+
+        table.innerHTML += row;
+      }
+    </script>
+  </body>
+</html>

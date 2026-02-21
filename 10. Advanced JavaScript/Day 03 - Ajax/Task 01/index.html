@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        padding: 30px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 8px;
+      }
+      th {
+        background: #f0f0f0;
+        cursor: pointer;
+      }
+      img {
+        display: block;
+        margin: auto;
+      }
+      button {
+        margin: 10px 5px;
+        padding: 8px 16px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h2>Persons List</h2>
+    <button id="addbtn">Add Person</button>
+    <button id="savedbtn">Saved Persons From Local Storage</button>
+    <table>
+      <thead>
+        <tr>
+          <th data-key="Id">Id ↕️</th>
+          <th data-key="Name">Name ↕️</th>
+          <th data-key="City">City ↕️</th>
+          <th data-key="Salary">Salary ↕️</th>
+          <th>Image</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <script src="script.js"></script>
+  </body>
+</html>

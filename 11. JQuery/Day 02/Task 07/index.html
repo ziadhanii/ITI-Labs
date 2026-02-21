@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+    <script src="../jquery-4.0.0.js"></script>
+<style>
+  ul {
+    list-style-type: square;
+    font-size: 24px;
+    font-weight: bold;
+  }
+</style>
+  </head>
+
+  <body> 
+    <h1>Names List</h1>
+
+    <ul>
+      <li>Ahmed</li>
+      <li>Mohamed</li>
+      <li>Marawan</li>
+      <li>Malek</li>
+    </ul>
+
+        <script>
+      $.fn.extend({
+        listStyleType: function (style) {
+          $(this).css("list-style-type", style);
+          return this;
+        }
+      });
+
+      $.fn.extend({
+        colorfyLiStartedWithLetter: function (letter, color) {
+          $(this)
+            .find("li")
+            .filter(function () {
+              return $(this).text().trim().toLowerCase().startsWith(letter.toLowerCase());
+            })
+            .css("color", color);
+          return this;
+        }
+      });
+
+
+      $("ul")
+          .listStyleType("georgian")
+          .colorfyLiStartedWithLetter("m", "blue");
+    </script>
+  </body>
+</html>

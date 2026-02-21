@@ -1,0 +1,32 @@
+<bookstore>
+    <book>
+        <title>Introduction to DB</title>
+        <publisher>MCIT</publisher>
+        <isbn>134545</isbn>
+        <price>200</price>
+    </book>
+    <book>
+        <title>JavaScript Basics</title>
+        <publisher>O'Reilly</publisher>
+        <isbn>9780596000001</isbn>
+        <price>90</price>
+    </book>
+    <book>
+        <title>ASP.NET Core Guide</title>
+        <publisher>Packt</publisher>
+        <isbn>9781803247802</isbn>
+        <price>150</price>
+    </book>
+    <book>
+        <title>Data Structures</title>
+        <publisher>Pearson</publisher>
+        <isbn>9780132847377</isbn>
+        <price>100</price>
+    </book>
+    <book>
+        <title>Clean Code</title>
+        <publisher>Prentice Hall</publisher>
+        <isbn>9780132350884</isbn>
+        <price>450</price>
+    </book>
+</bookstore>

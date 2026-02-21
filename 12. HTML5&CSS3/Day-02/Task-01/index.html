@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+      .container {
+        display: flex;
+        width: 100%;
+        gap: 1rem;
+      }
+
+      aside {
+        width: 20%;
+        padding: 2rem;
+      }
+
+      main {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .images-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.5rem;
+      }
+
+      .images-grid > img {
+        height: 80px;
+      }
+
+      .images-gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .images-gallery-grid > img {
+        height: 214px;
+      }
+
+      nav:first-child > ul {
+        display: flex;
+        gap: 1rem;
+        list-style: none;
+        background-color: rgb(205, 184, 129);
+        padding: 1.5%;
+        color: white;
+      }
+
+      nav > ul {
+        list-style: none;
+      }
+
+      img {
+        width: 100%;
+        display: block;
+      }
+
+      .logo {
+        width: 40%;
+        margin-bottom: 2rem;
+      }
+      .portfolio-word {
+        font-weight: bold;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+      .aside-nav > ul {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        list-style: none;
+        margin-bottom: 2rem;
+        color: gray;
+      }
+      .icons {
+        width: 40%;
+        margin-bottom: 1rem;
+      }
+
+      .flickr {
+        margin-top: 2rem;
+      }
+      .flickr > h3 {
+        font-size: 1.2rem;
+        margin: 0.5rem 0;
+        color: gray;
+      }
+
+      .text-widget > h3 {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+        color: gray;
+      }
+      .text-widget > p {
+        color: gray;
+        margin-bottom: 0.5rem;
+      }
+      span {
+        cursor: pointer;
+        background-color: rgb(116, 104, 73);
+        padding: 0.2rem 0.5rem;
+        border-radius: 10%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <aside>
+        <div class="logo">
+          <img src="logo.png" alt="Logo " />
+        </div>
+        <p class="portfolio-word">Portfolio</p>
+        <nav class="aside-nav">
+          <ul>
+            <li>About Us</li>
+            <li>Blog</li>
+            <li>Buy this theme</li>
+          </ul>
+        </nav>
+
+        <div class="icons">
+          <img src="icons.png" alt="Icons" />
+        </div>
+
+        <div class="text-widget">
+          <h3>A Text Widget</h3>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptas,
+            doloremque.
+          </p>
+        </div>
+
+        <div class="flickr">
+          <h3>Flickr</h3>
+          <div class="images-grid">
+            <img src="1.png" alt="" />
+            <img src="2.png" alt="" />
+            <img src="3.png" alt="" />
+
+            <img src="4.png" alt="" />
+            <img src="5.png" alt="" />
+            <img src="6.png" alt="" />
+          </div>
+        </div>
+      </aside>
+
+      <main>
+        <nav>
+          <ul>
+            <li><span>All</span></li>
+            <li>Illustration</li>
+            <li>Motion</li>
+            <li>Photography</li>
+            <li>Print</li>
+          </ul>
+        </nav>
+
+        <div class="images-gallery-grid">
+          <img src="1.png" alt="" />
+          <img src="2.png" alt="" />
+          <img src="3.png" alt="" />
+          <img src="4.png" alt="" />
+
+          <img src="5.png" alt="" />
+          <img src="6.png" alt="" />
+          <img src="7.png" alt="" />
+          <img src="8.png" alt="" />
+
+          <img src="9.png" alt="" />
+          <img src="10.png" alt="" />
+          <img src="11.png" alt="" />
+          <img src="12.png" alt="" />
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

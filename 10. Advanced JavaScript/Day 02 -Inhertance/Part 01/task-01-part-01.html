@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="wIdth=device-wIdth, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function Person(_Id = 1, _name = "") {
+        this.Id = _Id;
+        this.Name = _name;
+      }
+
+      function Employee(_Id, _name, _salary) {
+        Person.call(this, _Id, _name);
+        this.Salary = _salary;
+      }
+
+      Employee.prototype = Object.create(Person.prototype);
+      Employee.prototype.constructor = Employee;
+
+      function HREmployee(_Id, _name, _salary, _location) {
+        Employee.call(this, _Id, _name, _salary);
+        this.Location = _location;
+      }
+
+      HREmployee.prototype = Object.create(Employee.prototype);
+      HREmployee.prototype.constructor = HREmployee;
+
+      var hr = new HREmployee(10, "Ziad", 5000, "Cairo");
+      var emp = new Employee(2, "Nour", 4000);
+
+      console.log(hr instanceof HREmployee);
+      console.log(hr instanceof Employee);
+      console.log(hr instanceof Person);
+
+      console.log(hr.Id);
+      console.log(hr.Name);
+
+      hr.Id = 99;
+      console.log(hr.Id);
+
+      Person.prototype.Age = 30;
+
+      console.log(hr.Age);
+      console.log(emp.Age);
+    </script>
+  </body>
+</html>

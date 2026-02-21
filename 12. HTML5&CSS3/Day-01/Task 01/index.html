@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      @media all and (orientation: landscape) {
+        .card {
+          border: 2px solid magenta;
+          border-radius: 5px;
+          width: 80%;
+          margin: 50px auto;
+          padding: 20px;
+          box-shadow:
+            20px 20px 15px red,
+            -20px -20px 15px blue,
+            inset 15px 15px 10px darkgreen,
+            inset -15px -15px 10px palevioletred;
+          text-align: center;
+          transition: all 5s;
+        }
+
+        .card:hover {
+          transform: skew(20deg);
+          box-shadow: 30px 30px 10px blueviolet;
+        }
+
+        .card:active {
+          transform: scale(0.5);
+          box-shadow:
+            20px 20px 15px orange,
+            -20px -20px 20px orange;
+        }
+
+        .main-section {
+          border: 5px solid black;
+          border-radius: 20px;
+          background-color: yellow;
+          column-count: 3;
+          column-rule: 1px solid red;
+          height: 500px;
+          overflow: auto;
+          width: 30%;
+          margin-right: 5%;
+          display: inline-block;
+          vertical-align: top;
+          box-shadow:
+            inset 50px 50px 50px yellowgreen,
+            inset -50px -50px 50px yellowgreen;
+        }
+
+        .main-section:hover {
+          text-decoration: underline;
+        }
+
+        .main-section > mark:hover {
+          background-color: red;
+          box-shadow: 5px 5px 15px black;
+          text-shadow:
+            2px 2px 5px black,
+            4px 4px 10px black;
+        }
+
+        .second-section {
+          box-shadow:
+            inset 15px 15px 10px pink,
+            inset -15px -15px 10px pink;
+          border: 5px solid black;
+          border-radius: 20px;
+          height: 500px;
+          overflow: auto;
+          width: 60%;
+          display: inline-block;
+          vertical-align: top;
+        }
+
+        .second-section > img {
+          border: 5px solid blue;
+          width: 150px;
+          margin: 5px;
+          box-shadow: 5px 5px 10px red;
+          transition: all 0.9s;
+        }
+
+        .second-section > img:hover {
+          border: 5px solid red;
+          box-shadow: 10px 10px 10px black;
+          transform: scale(1.1, 1.1);
+        }
+
+        .second-section > img:active {
+          transform: scale(2);
+          box-shadow: 15px 15px 15px violet;
+        }
+
+        .main-section > mark {
+          background-color: beige;
+          transition: all 0.6s;
+        }
+
+        .main-section > mark:active {
+          background-color: brown;
+        }
+      }
+
+      @media all and (orientation: portrait) {
+        .card {
+          border: 2px solid magenta;
+          border-radius: 5px;
+          width: 76%;
+          margin: 50px auto;
+          padding: 20px;
+          box-shadow:
+            20px 20px 15px red,
+            -20px -20px 15px blue,
+            inset 15px 15px 10px palevioletred,
+            inset -15px -15px 10px darkgreen;
+          text-align: center;
+          transition: all 5s;
+        }
+
+        .main-section {
+          border: 5px solid black;
+          border-radius: 20px;
+          background-color: yellow;
+          column-count: 2;
+          column-rule: 1px solid red;
+          height: 500px;
+          overflow: auto;
+          width: 40%;
+          display: inline-block;
+          vertical-align: top;
+          box-shadow:
+            inset 50px 50px 50px yellowgreen,
+            inset -50px -50px 50px yellowgreen;
+        }
+
+        .main-section:hover {
+          text-decoration: underline;
+        }
+
+        .main-section > mark:hover {
+          background-color: red;
+          box-shadow: 5px 5px 15px black;
+          text-shadow:
+            2px 2px 5px black,
+            4px 4px 10px black;
+        }
+
+        .second-section {
+          box-shadow:
+            inset 15px 15px 10px pink,
+            inset -15px -15px 10px pink;
+          border: 5px solid black;
+          border-radius: 20px;
+          height: 500px;
+          overflow: auto;
+          width: 50%;
+          display: inline-block;
+          vertical-align: top;
+        }
+
+        .second-section > img {
+          border: 5px solid blue;
+          width: 150px;
+          margin: 5px;
+          box-shadow: 5px 5px 10px red;
+          transition: all 0.9s;
+          transform: rotate(45deg);
+        }
+
+        .second-section > img:hover {
+          border: 5px solid red;
+          box-shadow: 10px 10px 10px black;
+          transform: scale(1.1, 1.1);
+        }
+
+        .second-section > img:active {
+          box-shadow: 15px 15px 15px violet;
+          border: 5px dashed blue;
+        }
+
+        .main-section > mark {
+          background-color: blue;
+          transition: all 0.6s;
+        }
+
+        .main-section > mark:active {
+          background-color: brown;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="card">
+      <section class="main-section">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. A neque maxime
+        voluptate reiciendis rem, dolore consectetur cupiditate, debitis ipsum
+        recusandae ab incidunt veniam aut consequatur officia doloremque saepe
+        exercitationem repellat magnam. Hic at laboriosam beatae, voluptatum vel
+        omnis eius architecto obcaecati vitae<mark>
+          quae adipisci modi voluptate? Eos itaque beatae quia blanditiis
+          ratione atque eveniet et impedit id aut molestias veniam asperiores
+          sed exercitationem iusto tempore at a minus earum, perspiciatis
+          provident incidunt, repudiandae minima? Officiis, eligendi facilis
+          cumque vel repellat et, sit optio praesentium aspernatur quidem
+          mollitia quod maiores!</mark
+        >
+        Sed laboriosam repellat provident. Facere repudiandae est error,
+        deleniti officiis autem cum fugit velit, a, molestias ea ipsam magnam
+        temporibus aspernatur! Eum distinctio unde illum corporis quidem
+        quisquam beatae, natus iusto ratione harum, fugiat exercitationem optio
+        iure quia ullam a? Consectetur dolorem, ex vero nesciunt maiores
+        mollitia quibusdam ea delectus, illo commodi dolorum quod veritatis quia
+        magni saepe totam error. Modi? Lorem, ipsum dolor sit amet consectetur
+        adipisicing elit. Fugiat doloribus sapiente aperiam accusamus! Dolorem
+        provident reiciendis sunt exercitationem modi consequuntur sed,
+        inventore, sint, rerum quidem consequatur quis sapiente ratione aut
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Repudiandae
+        sequi quaerat, temporibus tempore illo rerum iure eaque earum dolor ad
+        ut laboriosam accusantium fuga dolore nemo eligendi consectetur fugit
+        quisquam. Lorem ipsum dolor sit, amet consectetur adipisicing elit. Et,
+        animi! Harum maxime quaerat corrupti! Eos dolores inventore odio
+        quisquam cumque facilis quae quod fugiat praesentium maiores et earum,
+        dolorum quas?
+      </section>
+
+      <section class="second-section">
+        <img src="download.jpg" />
+        <img src="download.jpg" />
+        <img src="download.jpg" />
+        <img src="download.jpg" />
+        <img src="download.jpg" />
+        <img src="download.jpg" />
+        <img src="download.jpg" />
+        <img src="download.jpg" />
+        <img src="download.jpg" />
+        <img src="download.jpg" />
+        <img src="download.jpg" />
+        <img src="download.jpg" />
+        <img src="download.jpg" />
+        <img src="download.jpg" />
+        <img src="download.jpg" />
+        <img src="download.jpg" />
+        <img src="download.jpg" />
+        <img src="download.jpg" />
+        <img src="download.jpg" />
+        <img src="download.jpg" />
+      </section>
+    </div>
+  </body>
+</html>

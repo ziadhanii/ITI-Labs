@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .error {
+        color: red;
+        display: none;
+      }
+      form div {
+        margin-bottom: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <h2>Add Employee</h2>
+
+      <form id="addEmployeeForm">
+        <div>
+          <label>Name</label>
+          <input type="text" id="Name" />
+        </div>
+
+        <div>
+          <label>Position</label>
+          <input type="text" id="Position" />
+        </div>
+
+        <div>
+          <label>Office</label>
+          <input type="text" id="Office" />
+        </div>
+
+        <div>
+          <label>Age</label>
+          <input type="number" id="Age" />
+        </div>
+
+        <div>
+          <label>Start Date</label>
+          <input type="text" id="StartDate" />
+        </div>
+
+        <div>
+          <button type="submit">Add</button>
+          <button type="reset">Clear</button>
+        </div>
+      </form>
+
+      <p id="errorBox" class="error"></p>
+    </div>
+
+    <script>
+      var form = document.getElementById("addEmployeeForm");
+      var errorBox = document.getElementById("errorBox");
+
+      function getEmployees() {
+        var data = localStorage.getItem("employees");
+        return data ? JSON.parse(data) : [];
+      }
+
+      function saveEmployees(list) {
+        localStorage.setItem("employees", JSON.stringify(list));
+      }
+
+      function showError(message) {
+        errorBox.innerHTML = message;
+        errorBox.style.display = "block";
+      }
+
+      form.onsubmit = function (event) {
+        event.preventDefault();
+
+        errorBox.style.display = "none";
+        errorBox.innerHTML = "";
+
+        var name = document.getElementById("Name").value;
+        var position = document.getElementById("Position").value;
+        var office = document.getElementById("Office").value;
+        var age = document.getElementById("Age").value;
+        var startDate = document.getElementById("StartDate").value;
+
+        if (name === "") return showError("Name is required");
+
+        if (position === "") return showError("Position is required");
+
+        if (office === "") return showError("Office is required");
+
+        if (age === "" || isNaN(age)) return showError("Age must be a number");
+
+        if (startDate === "") return showError("Start Date is required");
+
+        startDate = Date.parse(startDate);
+        if (isNaN(startDate))
+          return showError("Start Date must be a valid date");
+
+        if (startDate > Date.UTC())
+          return showError("Start Date must be in the past");
+
+        var employees = getEmployees();
+
+        var newId =
+          employees.length > 0 ? employees[employees.length - 1].Id + 1 : 1;
+
+        var newEmployee = {
+          Id: newId,
+          Name: name,
+          Position: position,
+          Office: office,
+          Age: age,
+          StartDate: startDate,
+        };
+
+        employees.push(newEmployee);
+        saveEmployees(employees);
+
+        window.location.href = "index.html";
+      };
+    </script>
+  </body>
+</html>

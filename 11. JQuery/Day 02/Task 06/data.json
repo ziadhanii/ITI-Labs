@@ -1,0 +1,22 @@
+{
+    "books": [
+        {
+            "title": "HTML Fundamentals",
+            "publisher": "ITI",
+            "isbn": "10001",
+            "price": 120
+        },
+        {
+            "title": "CSS Mastery",
+            "publisher": "ITI",
+            "isbn": "10002",
+            "price": 150
+        },
+        {
+            "title": "JavaScript Deep Dive",
+            "publisher": "MCIT",
+            "isbn": "10003",
+            "price": 200
+        }
+    ]
+}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function Shape(_color = "No Color") {
+        if (new.target === Shape) {
+          throw Error("Abstract class");
+        }
+        this.Color = _color;
+      }
+
+      Shape.prototype.CalcArea = function () {
+        return 0;
+      };
+
+      Shape.prototype.CalcPerimeter = function () {
+        return 0;
+      };
+
+      Shape.prototype.PrintColor = function () {
+        console.log(this.Color);
+      };
+
+      Shape.prototype.toString = function () {
+        return "Shape Color:" + this.Color;
+      };
+
+      function Rect(_color, _width, _height) {
+        Shape.call(this, _color);
+        this.Width = _width;
+        this.Height = _height;
+      }
+
+      Rect.prototype = Object.create(Shape.prototype);
+      Rect.prototype.constructor = Rect;
+
+      Rect.prototype.CalcArea = function () {
+        return this.Width * this.Height;
+      };
+
+      Rect.prototype.CalcPerimeter = function () {
+        return 2 * (this.Width + this.Height);
+      };
+
+      Rect.prototype.PrintColor = function () {
+        console.log("Rect Color:", this.Color);
+      };
+
+      Rect.prototype.toString = function () {
+        return (
+          "Rect => Color: " +
+          this.Color +
+          ", Area: " +
+          this.CalcArea() +
+          ", Perimeter: " +
+          this.CalcPerimeter()
+        );
+      };
+
+      function Square(_color, _side) {
+        Rect.call(this, _color, _side, _side);
+      }
+
+      Square.prototype = Object.create(Rect.prototype);
+      Square.prototype.constructor = Square;
+
+      Square.prototype.CalcArea = function () {
+        return this.Width * this.Width;
+      };
+
+      Square.prototype.CalcPerimeter = function () {
+        return 4 * this.Width;
+      };
+
+      Square.prototype.PrintColor = function () {
+        console.log("Square Color:", this.Color);
+      };
+
+      Square.prototype.toString = function () {
+        return (
+          "Square => Color: " +
+          this.Color +
+          ", Area: " +
+          this.CalcArea() +
+          ", Perimeter: " +
+          this.CalcPerimeter()
+        );
+      };
+
+      var shapes = [
+        new Rect("Red", 4, 5),
+        new Square("Blue", 3),
+        new Rect("Green", 2, 6),
+        new Square("Yellow", 4),
+      ];
+
+      for (var i = 0; i < shapes.length; i++) {
+        console.log(shapes[i].toString());
+        console.log("Area:", shapes[i].CalcArea());
+      }
+    </script>
+  </body>
+</html>

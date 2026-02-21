@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h2>Update Person</h2>
+
+    <form id="form">
+      Name <input id="Name" /><br /><br />
+      City <input id="City" /><br /><br />
+      Salary <input type="number" id="Salary" /><br /><br />
+      Image URL <input id="PersonalImage" /><br /><br />
+
+      <button type="submit">Update</button>
+    </form>
+
+    <script>
+      var form = document.getElementById("form");
+
+      var Name = document.getElementById("Name");
+      var City = document.getElementById("City");
+      var Salary = document.getElementById("Salary");
+      var PersonalImage = document.getElementById("PersonalImage");
+
+      var persons = JSON.parse(localStorage.getItem("persons")) || [];
+
+      var i = location.search.split("=")[1];
+
+      var p = persons[i];
+
+      if (!p) {
+        alert("Person not found");
+        location.href = "index.html";
+      }
+
+      Name.value = p.Name;
+      City.value = p.City;
+      Salary.value = p.Salary;
+      PersonalImage.value = p.PersonalImage;
+
+      function showError(msg) {
+        alert(msg);
+      }
+
+      form.onsubmit = function (e) {
+        e.preventDefault();
+
+        if (Name.value.trim() === "") return showError("Name is required");
+        if (City.value.trim() === "") return showError("City is required");
+        if (Salary.value === "") return showError("Salary is required");
+        if (PersonalImage.value.trim() === "")
+          return showError("Image URL is required");
+
+        persons[i] = {
+          Id: p.Id,
+          Name: Name.value,
+          City: City.value,
+          Salary: Number(Salary.value),
+          PersonalImage: PersonalImage.value,
+        };
+
+        localStorage.setItem("persons", JSON.stringify(persons));
+
+        location.href = "index.html";
+      };
+    </script>
+  </body>
+</html>

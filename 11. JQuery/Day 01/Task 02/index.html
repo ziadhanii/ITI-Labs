@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      div {
+        width: 100px;
+        height: 100px;
+        margin: 10px;
+        font-size: 20px;
+        font-weight: bold;
+        display: inline-block;
+        cursor: pointer;
+      }
+
+      .bluediv {
+        background: blue;
+        width: 100px;
+        height: 100px;
+        color: yellowgreen;
+      }
+      .greendiv {
+        background: green;
+        width: 200px;
+        height: 100px;
+        color: pink;
+      }
+      .yellowdiv {
+        background: yellow;
+        width: 70px;
+        height: 100px;
+        color: red;
+      }
+      .reddiv {
+        background: red;
+        width: 150px;
+        height: 100px;
+        color: white;
+      }
+    </style>
+
+    <script src="../jquery-4.0.0.js"></script>
+  </head>
+
+  <body>
+    <div class="bluediv">1</div>
+    <div class="greendiv">2</div>
+    <div class="yellowdiv">3</div>
+    <div class="reddiv">4</div>
+
+    <p>
+      The clicked div has the following styles
+      <span></span>
+    </p>
+
+    <script>
+      $("div").hover(function () {
+        let width = $(this).css("width");
+        let height = $(this).css("height");
+        let color = $(this).css("color");
+        let backgroundColor = $(this).css("background-color");
+
+        $("p span").html(`
+        <br>
+  width: ${width} <br>
+  height: ${height} <br>
+  color: ${color} <br>
+  background-color: ${backgroundColor}
+`);
+      });
+    </script>
+  </body>
+</html>

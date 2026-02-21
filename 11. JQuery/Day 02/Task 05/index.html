@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="../jquery-4.0.0.js"></script>
+    <style>
+      #result {
+        margin-top: 20px;
+        padding: 10px;
+      }
+      #result p {
+        margin: 10px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <button id="loadJson">Load JSON</button>
+    <button id="loadXml">Load XML</button>
+
+    <div id="result"></div>
+
+    <script>
+      $("#loadJson").click(function () {
+        $.ajax({
+          url: "data.json",
+          dataType: "json",
+          success: function (data) {
+            let output = "";
+
+            $.each(data.books, function (index, book) {
+              output += `
+                <p>
+                  <strong>Title:</strong> ${book.title} <br>
+                  <strong>Publisher:</strong> ${book.publisher} <br>
+                  <strong>ISBN:</strong> ${book.isbn} <br>
+                  <strong>Price:</strong> ${book.price} <br>
+                  <hr>
+                </p>
+              `;
+            });
+
+            $("#result").html(output);
+          },
+          error: function () {
+            alert("Error loading");
+          },
+        });
+      });
+
+      $("#loadXml").click(function () {
+        $.ajax({
+          url: "data.xml",
+          dataType: "xml",
+          success: function (xml) {
+            let output = "";
+
+            $(xml)
+              .find("book")
+              .each(function () {
+                let title = $(this).find("title").text();
+                let publisher = $(this).find("publisher").text();
+                let isbn = $(this).find("isbn").text();
+                let price = $(this).find("price").text();
+
+                output += `
+                <p>
+                  <strong>Title:</strong> ${title} <br>
+                  <strong>Publisher:</strong> ${publisher} <br>
+                  <strong>ISBN:</strong> ${isbn} <br>
+                  <strong>Price:</strong> ${price} <br>
+                  <hr>
+                </p>
+              `;
+              });
+
+            $("#result").html(output);
+          },
+          error: function () {
+            alert("Error loading");
+          },
+        });
+      });
+    </script>
+  </body>
+</html>

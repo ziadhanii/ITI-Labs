@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="../jquery-4.0.0.js"></script>
+    <script src="script.js"></script>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="box" id="courses">
+        <ul>
+          <li>JS</li>
+          <li>jQuery</li>
+          <li>Angular</li>
+          <li>HTML</li>
+          <li>CSS</li>
+        </ul>
+      </div>
+
+      <div class="buttons">
+        <button id="moveRight">&gt;</button>
+        <button id="moveLeft">&lt;</button>
+      </div>
+
+      <div class="box" id="selectedCourses">
+        <ul></ul>
+      </div>
+    </div>
+
+    <div class="add-section">
+      <label for="courseInput">Add Course</label><br />
+      <input type="text" id="courseInput" />
+      <button id="addCourse">Add</button>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="controls">
+        <input type="text" id="searchInput" placeholder="Search" />
+        <select id="sortSelect">
+          <option value="Name">Name</option>
+          <option value="Position">Position</option>
+          <option value="Office">Office</option>
+          <option value="Age">Age</option>
+          <option value="StartDate">Start Date</option>
+        </select>
+        <button id="addButton">Add</button>
+        <button id="clearButton">Clear</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th data-key="Id">Id ↕️</th>
+            <th data-key="Name">Name ↕️</th>
+            <th data-key="Position">Position ↕️</th>
+            <th data-key="Office">Office ↕️</th>
+            <th data-key="Age">Age ↕️</th>
+            <th data-key="StartDate">StartDate ↕️</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

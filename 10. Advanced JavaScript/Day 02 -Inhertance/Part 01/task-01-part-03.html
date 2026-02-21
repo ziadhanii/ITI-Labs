@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function Rect(_color, _width, _height) {
+        this.Color = _color;
+        this.Width = _width;
+        this.Height = _height;
+
+        Rect.NumberOfObjects++;
+      }
+
+      Rect.NumberOfObjects = 0;
+
+      Rect.DisplayNumberOFObjects = function () {
+        return this.NumberOfObjects;
+      };
+
+      function Square(_color, _side) {
+        Rect.call(this, _color, _side, _side);
+
+        Square.NumberOfObjects++;
+      }
+
+      Square.prototype = Object.create(Rect.prototype);
+      Square.prototype.constructor = Square;
+
+      Square.NumberOfObjects = 0;
+
+      Square.DisplayNumberOFObjects = function () {
+        return this.NumberOfObjects;
+      };
+
+      var r1 = new Rect("Red", 4, 5);
+      var r2 = new Rect("Green", 2, 3);
+
+      var s1 = new Square("Blue", 4);
+      var s2 = new Square("Yellow", 6);
+      var s3 = new Square("Black", 2);
+
+      console.log("Rect Objects:", Rect.DisplayNumberOFObjects());
+      console.log("Square Objects:", Square.DisplayNumberOFObjects());
+    </script>
+  </body>
+</html>

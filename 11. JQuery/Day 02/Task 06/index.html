@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="https://code.jquery.com/ui/1.14.2/themes/base/jquery-ui.css"
+    />
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <script src="https://code.jquery.com/ui/1.14.2/jquery-ui.js"></script>
+  </head>
+
+  <body>
+    <div id="accordion"></div>
+
+    <script>
+      $.ajax({
+        url: "data.json",
+        dataType: "json",
+
+        success: function (data) {
+          let output = "";
+          $.each(data.books, function (index, book) {
+            output += `
+          <h3>${book.title}</h3>
+          <div>
+            <p><strong>Publisher:</strong> ${book.publisher}</p>
+            <p><strong>ISBN:</strong> ${book.isbn}</p>
+            <p><strong>Price:</strong> ${book.price} EGP</p>
+          </div>
+        `;
+          });
+
+          $("#accordion").html(output);
+
+          $("#accordion").accordion({
+            collapsible: true,
+            heightStyle: "content",
+            animate: 200,
+          });
+        },
+
+        error: function () {
+          alert("Error loading");
+        },
+      });
+    </script>
+  </body>
+</html>

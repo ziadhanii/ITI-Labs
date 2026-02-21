@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <p id="text">
+      Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates
+      suscipit, illum doloribus id corporis, laboriosam cum voluptatibus
+      asperiores sapiente ut molestiae consequuntur? Esse distinctio unde odio
+      eaque dolor! Molestiae, quae.
+    </p>
+
+    <div class="controls">
+      <div>
+        <strong>Font</strong><br />
+        <input type="radio" name="font" value="font-Arial" checked />
+        Arial<br />
+        <input type="radio" name="font" value="font-Courier" /> Courier<br />
+        <input type="radio" name="font" value="font-Georgia" /> Georgia<br />
+        <input type="radio" name="font" value="font-Times" /> Times<br />
+        <input type="radio" name="font" value="font-Impact" /> Impact<br />
+        <input type="radio" name="font" value="font-Verdana" /> Verdana
+      </div>
+
+      <div>
+        <strong>Align</strong><br />
+        <input type="radio" name="align" value="text-left" checked /> Left<br />
+        <input type="radio" name="align" value="text-center" /> Center<br />
+        <input type="radio" name="align" value="text-right" /> Right
+      </div>
+
+      <div>
+        <strong>Line Height</strong><br />
+        <input type="radio" name="line" value="lineHeight-normal" checked />
+        normal<br />
+        <input type="radio" name="line" value="lineHeight-10px" /> 10px<br />
+        <input type="radio" name="line" value="lineHeight-15px" /> 15px<br />
+        <input type="radio" name="line" value="lineHeight-1-5" /> 1.5
+      </div>
+
+      <div>
+        <strong>Letter Space</strong><br />
+        <input type="radio" name="space" value="letterSpacing-normal" checked />
+        normal<br />
+        <input type="radio" name="space" value="letterSpacing-1px" /> 1px<br />
+        <input type="radio" name="space" value="letterSpacing-2px" /> 2px<br />
+        <input type="radio" name="space" value="letterSpacing-3px" /> 3px
+      </div>
+
+      <div>
+        <strong>Indent</strong><br />
+        <input type="radio" name="indent" value="indent-0" checked /> 0<br />
+        <input type="radio" name="indent" value="indent-5" /> 5<br />
+        <input type="radio" name="indent" value="indent-15" /> 15<br />
+        <input type="radio" name="indent" value="indent-25" /> 25
+      </div>
+
+      <div>
+        <strong>Transform</strong><br />
+        <input type="radio" name="transform" value="transform-none" checked />
+        none<br />
+        <input type="radio" name="transform" value="transform-uppercase" />
+        upper<br />
+        <input type="radio" name="transform" value="transform-lowercase" />
+        lower<br />
+        <input type="radio" name="transform" value="transform-capitalize" /> cap
+      </div>
+    </div>
+
+    <script>
+      var text = document.getElementById("text");
+
+      var controls = document.querySelector(".controls");
+
+      controls.addEventListener("change", function (e) {
+        if (e.target.type !== "radio") return;
+
+        var group = e.target.name;
+        var radios = document.querySelectorAll('input[name="' + group + '"]');
+
+        radios.forEach(function (r) {
+          text.classList.remove(r.value);
+        });
+
+        text.classList.add(e.target.value);
+      });
+    </script>
+  </body>
+</html>

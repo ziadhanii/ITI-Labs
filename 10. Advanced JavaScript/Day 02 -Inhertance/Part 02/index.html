@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function Account(name, balance) {
+        if (new.target.constructor.name === "Account") {
+          throw Error("Abstract class U cant create Account directly");
+        }
+
+        if (typeof name !== "string") {
+          throw Error("Name must be string");
+        }
+        if (typeof balance !== "number") {
+          throw Error("Balance must be number");
+        }
+        if (balance < 0) {
+          throw Error("Balance must be positive");
+        }
+
+        if (name === "") {
+          throw Error("Name must not be empty");
+        }
+
+        if (balance === "") {
+          throw Error("Balance must not be empty");
+        }
+
+        if (balance === null) {
+          throw Error("Balance must not be null");
+        }
+
+        if (name === null) {
+          throw Error("Name must not be null");
+        }
+
+        this.name = name;
+        this.balance = balance;
+      }
+
+      Account.prototype.credit = function (amount) {
+        if (amount < 0) {
+          console.log("Amount must be positive");
+          return this.balance;
+        }
+        this.balance += amount;
+        return this.balance;
+      };
+
+      Account.prototype.debit = function (amount) {
+        if (amount < 0) {
+          console.log("Amount must be positive");
+          return this.balance;
+        }
+        if (amount > this.balance) {
+          console.log("Debit amount exceeded account balance");
+          return this.balance;
+        }
+
+        this.balance -= amount;
+        return this.balance;
+      };
+
+      Account.prototype.getBalance = function () {
+        return this.balance;
+      };
+
+      function SavingsAccount(name, balance, interestRate) {
+        Account.call(this, name, balance);
+        this.interestRate = interestRate;
+      }
+
+      SavingsAccount.prototype = Object.create(Account.prototype);
+      SavingsAccount.prototype.constructor = SavingsAccount;
+
+      SavingsAccount.prototype.calculateInterest = function () {
+        return this.balance * this.interestRate;
+      };
+
+      function CheckingAccount(name, balance, fee) {
+        Account.call(this, name, balance);
+        this.fee = fee;
+      }
+
+      CheckingAccount.prototype = Object.create(Account.prototype);
+      CheckingAccount.prototype.constructor = CheckingAccount;
+
+      CheckingAccount.prototype.credit = function (amount) {
+        if (amount < 0) {
+          console.log("Amount must be positive");
+          return this.balance;
+        }
+
+        Account.prototype.credit.call(this, amount);
+
+        this.balance -= this.fee;
+
+        return this.balance;
+      };
+
+      CheckingAccount.prototype.debit = function (amount) {
+        if (amount < 0) {
+          console.log("Amount must be positive");
+          return this.balance;
+        }
+        if (amount + this.fee > this.balance) {
+          console.log("Debit amount exceeded account balance");
+          return this.balance;
+        }
+
+        Account.prototype.debit.call(this, amount);
+
+        this.balance -= this.fee;
+
+        return this.balance;
+      };
+
+      var saving = new SavingsAccount("Ziad", 1000, 0.1);
+      console.log("Interest =", saving.calculateInterest());
+
+      var checking = new CheckingAccount("Ali", 1000, 5);
+
+      checking.credit(200);
+      checking.debit(100);
+      console.log("Checking Balance =", checking.getBalance());
+    </script>
+  </body>
+</html>

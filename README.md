@@ -4,11 +4,11 @@ Coursework from the ITI (Information Technology Institute) professional training
 
 ## What's inside
 
-- `08. Client Side Technology- Dr.Nasr` — five days of HTML, CSS and JavaScript labs
-- `10. Advanced JavaScript` — DataTables, inheritance patterns and Ajax/XML labs
-- `11. JQuery` — jQuery DOM, events and effects labs
-- `12. HTML5&CSS3` — semantic HTML5 and CSS3 layout and styling tasks
-- `Version Control` — Git exercises
+- `08. Client Side Technology- Dr.Nasr` - five days of HTML, CSS and JavaScript labs
+- `10. Advanced JavaScript` - DataTables, inheritance patterns and Ajax/XML labs
+- `11. JQuery` - jQuery DOM, events and effects labs
+- `12. HTML5&CSS3` - semantic HTML5 and CSS3 layout and styling tasks
+- `Version Control` - Git exercises
 
 ## Stack
 
